@@ -1,0 +1,8 @@
+.git
+node_modules
+**/node_modules
+android
+artifacts
+**/*.log
+.env
+server-rust/target

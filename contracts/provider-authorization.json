@@ -1,0 +1,45 @@
+[
+  {
+    "name": "ChatGPT DCR",
+    "provider": "openai",
+    "redirectUri": "https://chatgpt.com/connector/oauth/relay-conformance",
+    "source": "https://developers.openai.com/plugins/build/auth"
+  },
+  {
+    "name": "ChatGPT CIMD",
+    "provider": "openai",
+    "redirectUri": "https://chatgpt.com/connector/oauth/relay-conformance",
+    "metadataId": "https://chatgpt.com/oauth/relay-conformance/client.json",
+    "source": "https://developers.openai.com/plugins/build/auth"
+  },
+  {
+    "name": "Claude hosted DCR",
+    "provider": "anthropic",
+    "redirectUri": "https://claude.ai/api/mcp/auth_callback",
+    "source": "https://docs.cloud.google.com/mcp/configure-mcp-ai-application"
+  },
+  {
+    "name": "Claude Messages OAuth bearer",
+    "provider": "anthropic",
+    "redirectUri": "https://8.8.8.8/application-owned-callback",
+    "source": "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector"
+  },
+  {
+    "name": "xAI Responses application-managed OAuth bearer",
+    "provider": "xai",
+    "redirectUri": "https://8.8.8.8/xai-application-owned-callback",
+    "source": "https://docs.x.ai/developers/tools/remote-mcp"
+  },
+  {
+    "name": "Gemini Apps persistent linking",
+    "provider": "google",
+    "redirectUri": "https://oauth-redirect.googleusercontent.com/r/relay-conformance",
+    "source": "https://developers.google.com/connected-apps/mcp/oauth"
+  },
+  {
+    "name": "Microsoft Azure OpenAI Responses application-managed OAuth bearer",
+    "provider": "microsoft",
+    "redirectUri": "https://8.8.8.8/microsoft-application-owned-callback",
+    "source": "https://learn.microsoft.com/en-us/azure/ai-foundry/openai/how-to/responses#authentication"
+  }
+]
