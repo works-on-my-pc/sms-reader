@@ -1,0 +1,56 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <application android:name=".RelayApplication" android:label="${relayLabel}"
+        android:icon="@drawable/ic_launcher" android:theme="@style/Theme.Relay"
+        android:allowBackup="false" android:fullBackupContent="false" android:dataExtractionRules="@xml/data_extraction_rules" android:usesCleartextTraffic="false"
+        android:supportsRtl="true">
+        <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTask"
+            android:taskAffinity="${applicationId}.inbox">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".AdministrationActivity" android:exported="true" android:launchMode="singleTask"
+            android:label="${administrationLabel}" android:icon="@drawable/ic_administration" android:taskAffinity="${applicationId}.administration">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="${relayHost}" android:path="/connect" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="${relayScheme}" android:host="connect" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".AgentsActivity" android:exported="true" android:label="Agents">
+            <intent-filter android:autoVerify="true"><action android:name="android.intent.action.VIEW" /><category android:name="android.intent.category.DEFAULT" /><category android:name="android.intent.category.BROWSABLE" /><data android:scheme="https" android:host="${relayHost}" android:path="/owned-services" /></intent-filter>
+        </activity>
+        <activity android:name=".OnboardingActivity" android:exported="true" android:launchMode="singleTask"
+            android:label="Connect" android:taskAffinity="${applicationId}.onboarding">
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="${relayHost}" android:pathPrefix="/register/" />
+                <data android:scheme="https" android:host="${relayHost}" android:pathPrefix="/pair/" />
+                <data android:scheme="https" android:host="${relayHost}" android:pathPrefix="/services/" />
+                <data android:scheme="https" android:host="${relayHost}" android:pathPrefix="/connections/" />
+                <data android:scheme="https" android:host="${relayHost}" android:pathPrefix="/oauth/consent/" />
+            </intent-filter>
+        </activity>
+        <service android:name=".RelayMessagingService" android:exported="false">
+            <intent-filter><action android:name="com.google.firebase.MESSAGING_EVENT" /></intent-filter>
+        </service>
+        <meta-data android:name="firebase_messaging_auto_init_enabled" android:value="false" />
+        <meta-data android:name="firebase_analytics_collection_enabled" android:value="false" />
+    </application>
+</manifest>
